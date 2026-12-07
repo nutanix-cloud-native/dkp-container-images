@@ -2,13 +2,14 @@ package patch
 
 import (
 	"context"
+	"crypto/rand"
 	"fmt"
 	"log/slog"
 	"os"
 	"slices"
+	"strings"
 
 	"github.com/google/go-containerregistry/pkg/name"
-	"go.step.sm/crypto/randutil"
 
 	"github.com/d2iq-labs/copacetic-action/pkg/image"
 	"github.com/d2iq-labs/copacetic-action/pkg/registry"
@@ -21,31 +22,32 @@ type Task struct {
 }
 
 func Run(ctx context.Context, imageRef string, reg registry.Registry, imageTagSuffix string, debug bool, logger *slog.Logger) (*Task, error) {
-	parsed, err := name.ParseReference(imageRef)
-	if err != nil {
-		return nil, err
-	}
-	if _, ok := parsed.(name.Digest); ok {
-		return nil, fmt.Errorf("images with digest references are not supported")
-	}
-
 	t := &Task{
 		Image: imageRef,
+	}
+	withErr := func(t *Task, err error) *Task {
+		t.Error = err
+		return t
+	}
+
+	parsed, err := name.ParseReference(imageRef)
+	if err != nil {
+		return withErr(t, err), err
+	}
+	if _, ok := parsed.(name.Digest); ok {
+		err := fmt.Errorf("images with digest references are not supported")
+		return withErr(t, err), err
 	}
 
 	// Create new image patch record.
 	imagePatch, err := image.NewImagePatch(ctx, imageRef, reg, imageTagSuffix)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create image patch for %q: %w", imageRef, err)
+		err = fmt.Errorf("failed to create image patch for %q: %w", imageRef, err)
+		return withErr(t, err), err
 	}
 	logger.Info("processing image", "image", imagePatch)
 
 	t.Patch = imagePatch
-
-	withErr := func(t *Task, err error) *Task {
-		t.Error = err
-		return t
-	}
 
 	// To avoid generating same patched image always scan the latest patched
 	// tag in the patch registry and only build image if there are available
@@ -66,11 +68,8 @@ func Run(ctx context.Context, imageRef string, reg registry.Registry, imageTagSu
 		"vulnerabilites", report.Vulnerabilities(),
 	)
 
-	buildId, err := randutil.Alphanumeric(5)
+	buildId := strings.ToLower(rand.Text()[:5])
 	logger.Info("generated unique buildId", "buildId", buildId)
-	if err != nil {
-		return withErr(t, err), err
-	}
 
 	tmpDir, err := os.MkdirTemp("", fmt.Sprintf("patch-%s-", buildId))
 	if err != nil {

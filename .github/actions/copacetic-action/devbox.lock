@@ -1,83 +1,212 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "docker-buildx@latest": {
-      "last_modified": "2024-01-29T00:15:04Z",
-      "resolved": "github:NixOS/nixpkgs/90f456026d284c22b3e3497be980b2e47d0b28ac#docker-buildx",
+    "copacetic@latest": {
+      "last_modified": "2026-12-01T11:01:33Z",
+      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#copacetic",
       "source": "devbox-search",
-      "version": "0.12.1",
+      "version": "0.14.2",
       "systems": {
         "aarch64-darwin": {
-          "store_path": "/nix/store/qa5b39af6fpywkh2gxny08kh6ra39lhq-docker-buildx-0.12.1"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/asfdwjdhw7b7a6d7n94hb1hsmax44p03-copacetic-0.14.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/asfdwjdhw7b7a6d7n94hb1hsmax44p03-copacetic-0.14.2"
         },
         "aarch64-linux": {
-          "store_path": "/nix/store/z7mw5d6fkdbzl3140ay1yp4fwrrifdgy-docker-buildx-0.12.1"
-        },
-        "x86_64-darwin": {
-          "store_path": "/nix/store/w1r0zbxswmh7fg8k3cdf9y7gc3gxam1i-docker-buildx-0.12.1"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/8xf5w5b4712glif1sx9zb6wgrccjh696-copacetic-0.14.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/8xf5w5b4712glif1sx9zb6wgrccjh696-copacetic-0.14.2"
         },
         "x86_64-linux": {
-          "store_path": "/nix/store/g921mfcvdyl59mkv96nq2jd7znl9yi1r-docker-buildx-0.12.1"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/lladrgvvxp3mh1yid4ynp9wlm28zq4b7-copacetic-0.14.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/lladrgvvxp3mh1yid4ynp9wlm28zq4b7-copacetic-0.14.2"
+        }
+      }
+    },
+    "docker-buildx@latest": {
+      "last_modified": "2026-12-01T11:01:33Z",
+      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#docker-buildx",
+      "source": "devbox-search",
+      "version": "0.38.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/76lgf33sizzrniklphfi5ili9wmzwiih-docker-buildx-0.38.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/76lgf33sizzrniklphfi5ili9wmzwiih-docker-buildx-0.38.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/al193jqpk9rhfflmlwlzk0lqjzw4cicx-docker-buildx-0.38.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/al193jqpk9rhfflmlwlzk0lqjzw4cicx-docker-buildx-0.38.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/bh7gagivds31x29fx3vc4p3ls36mdhrh-docker-buildx-0.38.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/bh7gagivds31x29fx3vc4p3ls36mdhrh-docker-buildx-0.38.1"
         }
       }
     },
     "docker@latest": {
-      "last_modified": "2024-01-30T04:45:19Z",
-      "resolved": "github:NixOS/nixpkgs/222c1940fafeda4dea161858ffe6ebfc853d3db5#docker",
+      "last_modified": "2026-12-01T11:01:33Z",
+      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#docker",
       "source": "devbox-search",
-      "version": "24.0.5",
+      "version": "29.9.3",
       "systems": {
         "aarch64-darwin": {
-          "store_path": "/nix/store/b1wvdq94zxwkpjsxdzhm9hf9igb83siz-docker-24.0.5"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/zvi0ydn3wai21j7s0lf8nrc7g79gzrk7-docker-29.9.3",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/v9j8lamymxbnywilp9kj15yaaa8w1bkj-docker-29.9.3-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/zvi0ydn3wai21j7s0lf8nrc7g79gzrk7-docker-29.9.3"
         },
         "aarch64-linux": {
-          "store_path": "/nix/store/h10712wm42kns4wjy78qg0ycmw3v8hai-docker-24.0.5"
-        },
-        "x86_64-darwin": {
-          "store_path": "/nix/store/16wz1cd6kz75rs0fnhihaqn1c7a5l8fy-docker-24.0.5"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/bsdvazs0w3h9w4s17yb52300far64524-docker-29.9.3",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/h2xdff4lz5vxwisrfsgi5pc51j3w7qh2-docker-29.9.3-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/bsdvazs0w3h9w4s17yb52300far64524-docker-29.9.3"
         },
         "x86_64-linux": {
-          "store_path": "/nix/store/kahw87dwsj3m4czp636a58791qrpnj25-docker-24.0.5"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/d2jnbgqf1w31h541svamcf1zqbmh69wj-docker-29.9.3",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/67rhzaxc2x8gbkx1crwilfzr1whvznyq-docker-29.9.3-man",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/d2jnbgqf1w31h541svamcf1zqbmh69wj-docker-29.9.3"
         }
       }
     },
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-12-03T14:10:04Z",
+      "resolved": "github:NixOS/nixpkgs/9166c1c574e359658c018c4a8a852ded7e553a18?lastModified=1796307004&narHash=sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw%3D"
+    },
     "go@latest": {
-      "last_modified": "2024-01-27T14:55:31Z",
-      "resolved": "github:NixOS/nixpkgs/160b762eda6d139ac10ae081f8f78d640dd523eb#go",
+      "last_modified": "2026-12-01T11:01:33Z",
+      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#go",
       "source": "devbox-search",
-      "version": "1.21.6",
+      "version": "1.27.4",
       "systems": {
         "aarch64-darwin": {
-          "store_path": "/nix/store/8m3wjb23sfbjpjsj4l82b4zh9xnw62hh-go-1.21.6"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4"
         },
         "aarch64-linux": {
-          "store_path": "/nix/store/ia1z2slwgdgibad4z42rpd1dib7gk999-go-1.21.6"
-        },
-        "x86_64-darwin": {
-          "store_path": "/nix/store/dm4s4dfrah5zhl6larnrbh07v76j4pgy-go-1.21.6"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/aaa80c8sj82cqbjr0k185w3d793fk97z-go-1.27.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/aaa80c8sj82cqbjr0k185w3d793fk97z-go-1.27.4"
         },
         "x86_64-linux": {
-          "store_path": "/nix/store/cw9dqybf9w6wp7827h23pb3ym8gs8h47-go-1.21.6"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4"
         }
       }
     },
     "trivy@latest": {
-      "last_modified": "2024-01-27T14:55:31Z",
-      "resolved": "github:NixOS/nixpkgs/160b762eda6d139ac10ae081f8f78d640dd523eb#trivy",
+      "last_modified": "2026-12-01T11:01:33Z",
+      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#trivy",
       "source": "devbox-search",
-      "version": "0.48.3",
+      "version": "0.76.2",
       "systems": {
         "aarch64-darwin": {
-          "store_path": "/nix/store/jcz6japkpm081wvqx8sa11nihb17ladq-trivy-0.48.3"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/r8fisy75knmwx65izpfx9m5clbiakvc3-trivy-0.76.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/r8fisy75knmwx65izpfx9m5clbiakvc3-trivy-0.76.2"
         },
         "aarch64-linux": {
-          "store_path": "/nix/store/sar0a567lz1v04yq90clrlrjbj1i4w3y-trivy-0.48.3"
-        },
-        "x86_64-darwin": {
-          "store_path": "/nix/store/pm5vh07v1pyr14dkzvj056si91mlp8rp-trivy-0.48.3"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/vpjcbkn4sfbq0mskp870jc9ql346f9kh-trivy-0.76.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/vpjcbkn4sfbq0mskp870jc9ql346f9kh-trivy-0.76.2"
         },
         "x86_64-linux": {
-          "store_path": "/nix/store/pkp2km72f2nhv0b5w6gfc9si49dhd3r4-trivy-0.48.3"
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2"
         }
       }
     }

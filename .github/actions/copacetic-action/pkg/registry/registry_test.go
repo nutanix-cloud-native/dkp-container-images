@@ -22,6 +22,14 @@ func TestRegistry_OriginalImageRef(t *testing.T) {
 			"ghcr.io/d2iq-labs/registry.k8s.io/sig-storage/local-volume-provisioner:v2.5.0-d2iq.0",
 			"registry.k8s.io/sig-storage/local-volume-provisioner:v2.5.0",
 		},
+		{
+			"ghcr.io/d2iq-labs/cloudnative-pg/postgresql:17.5-minimal-bookworm",
+			"",
+		},
+		{
+			"ghcr.io/d2iq-labs/docker.io/alpine/alpine:v1-d2iq.0",
+			"docker.io/alpine/alpine:v1",
+		},
 	}
 
 	for _, tc := range testCases {

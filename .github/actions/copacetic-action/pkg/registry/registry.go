@@ -103,7 +103,7 @@ func (r *ghcrRegistry) isNotFoundError(err error) bool {
 
 	transportError := &transport.Error{}
 	if errors.As(err, &transportError) {
-		if transportError.StatusCode == http.StatusForbidden {
+		if transportError.StatusCode == http.StatusForbidden || transportError.StatusCode == http.StatusNotFound {
 			return true
 		}
 	}
@@ -138,10 +138,20 @@ func (r *ghcrRegistry) OriginalImageRef(imageRef string) string {
 		return ""
 	}
 
-	baseRef, _ := name.ParseReference(imageRefWithoutPrefix, name.WithDefaultRegistry("docker.io"))
+	baseRef, err := name.ParseReference(imageRefWithoutPrefix, name.WithDefaultRegistry("docker.io"))
+	if err != nil {
+		return ""
+	}
+	if _, ok := baseRef.(name.Tag); !ok {
+		return ""
+	}
 	baseTag := ParseBaseTag(baseRef.Identifier())
+	if baseTag == "" {
+		return ""
+	}
 
-	return baseRef.Context().Tag(baseTag).String()
+	repo := strings.TrimSuffix(imageRefWithoutPrefix, ":"+baseRef.Identifier())
+	return fmt.Sprintf("%s:%s", repo, baseTag)
 }
 
 func (r *ghcrRegistry) Push(ctx context.Context, daemonImage, targetImage string) error {
