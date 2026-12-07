@@ -34,7 +34,7 @@ func AddLabels(ctx context.Context, patchedRef name.Reference, labels map[string
 		return err
 	}
 
-	_, err = daemon.Write(patchedRef.(name.Tag), patchedImage)
+	_, err = daemon.Write(patchedRef.(name.Tag), patchedImage, daemon.WithContext(ctx))
 	return err
 }
 
@@ -51,8 +51,9 @@ func PatchCVEs(ctx context.Context, imageRef, buildTag, tmpDir string) error {
 
 	output, err := copa(
 		ctx,
+		"patch",
 		"-i", imageRef,
-		"patch", "-r", reportPath,
+		"-r", reportPath,
 		"-t", buildTag,
 		"--timeout", "5m",
 		// copa locks if error is produced during the package validation

@@ -5,10 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"strings"
-
-	md "github.com/go-spectest/markdown"
 
 	"github.com/d2iq-labs/copacetic-action/pkg/image"
 )
@@ -26,15 +25,19 @@ func WriteJSON(tasks []*Task, w io.Writer) error {
 	r := Report{}
 
 	for _, task := range tasks {
-		t := task
+		if task == nil {
+			continue
+		}
 		item := Item{
-			Image:   t.Image,
-			Patched: t.Patch.Patched,
+			Image: task.Image,
+		}
+		if task.Patch != nil {
+			item.Patched = task.Patch.Patched
 		}
 		if task.Error != nil {
-			item.Error = t.Error.Error()
+			item.Error = task.Error.Error()
 			cmdErr := &image.CmdErr{}
-			if errors.As(t.Error, &cmdErr) {
+			if errors.As(task.Error, &cmdErr) {
 				item.Output = string(cmdErr.Output)
 			}
 		}
@@ -46,84 +49,85 @@ func WriteJSON(tasks []*Task, w io.Writer) error {
 }
 
 func WriteMarkdown(ctx context.Context, report Report, w io.Writer, printCVEs bool) error {
-	doc := md.NewMarkdown(w)
-
-	imagesTable := md.TableSet{
-		Header: []string{"Image", "Patched", "Error"},
-	}
-
+	headers := []string{"Image", "Patched", "Error"}
+	rows := make([][]string, 0, len(report))
 	errorDetails := [][]string{}
 
 	for i, row := range report {
-		mdRow := []string{
-			md.Code(row.Image),
-			md.Code(row.Patched),
-		}
+		imageCell := formatImageCell(ctx, row.Image, printCVEs)
+		patchedCell := formatImageCell(ctx, row.Patched, printCVEs)
 
-		if printCVEs {
-			mdRow[0] = fmt.Sprintf("<code>%s</code><br>%s", row.Image, scanImage(ctx, row.Image))
-			mdRow[1] = fmt.Sprintf("<code>%s</code><br>%s", row.Patched, scanImage(ctx, row.Patched))
-		}
-
+		errorCell := ""
 		if row.Error != "" {
-			mdRow = append(mdRow, fmt.Sprintf(`<a href="#error-%d">View error</a>`, i))
-
+			errorCell = fmt.Sprintf(`<a href="#error-%d">View error</a>`, i)
 			detailsRow := []string{
 				row.Image,
 				fmt.Sprintf("error-%d", i),
 				row.Error,
 			}
-
 			if len(row.Output) > 0 {
 				detailsRow = append(detailsRow, row.Output)
 			}
-
 			errorDetails = append(errorDetails, detailsRow)
-		} else {
-			mdRow = append(mdRow, "")
 		}
 
-		imagesTable.Rows = append(imagesTable.Rows, mdRow)
+		rows = append(rows, []string{imageCell, patchedCell, errorCell})
 	}
 
-	doc.H2("Patched images").LF().PlainText(renderHtmlTable(imagesTable))
+	var b strings.Builder
+	b.WriteString("## Patched images\n\n")
+	b.WriteString(renderHtmlTable(headers, rows))
+	b.WriteString("\n")
 
 	if len(errorDetails) > 0 {
-		doc.H2("Errors")
-	}
-	for _, detail := range errorDetails {
-		doc.PlainText(fmt.Sprintf(`<a name="%s"></a>`, detail[1]))
-		detailsContent := []string{}
-		for i := 2; i < len(detail); i++ {
-			detailsContent = append(detailsContent, fmt.Sprintf("<pre>%s</pre>", detail[i]))
+		b.WriteString("\n## Errors\n")
+		for _, detail := range errorDetails {
+			fmt.Fprintf(&b, "\n<a name=%q></a>\n", detail[1])
+			detailsContent := make([]string, 0, len(detail)-2)
+			for i := 2; i < len(detail); i++ {
+				detailsContent = append(detailsContent, fmt.Sprintf("<pre>%s</pre>", html.EscapeString(detail[i])))
+			}
+			fmt.Fprintf(&b, "<details><summary>%s</summary>\n\n%s\n</details>\n", html.EscapeString(detail[0]), strings.Join(detailsContent, "\n"))
 		}
-		doc.Details(detail[0], strings.Join(detailsContent, "\n"))
 	}
 
-	return doc.Build()
+	_, err := io.WriteString(w, b.String())
+	return err
 }
 
-func renderHtmlTable(t md.TableSet) string {
-	result := "<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>"
-	header := []string{}
-	for _, cell := range t.Header {
-		header = append(header, fmt.Sprintf("<th>%s</th>", cell))
+func formatImageCell(ctx context.Context, imageRef string, printCVEs bool) string {
+	if imageRef == "" {
+		return ""
 	}
-	rows := []string{}
-	for _, row := range t.Rows {
-		rowHtml := ""
+	code := fmt.Sprintf("<code>%s</code>", html.EscapeString(imageRef))
+	if !printCVEs {
+		return code
+	}
+	return fmt.Sprintf("%s<br>%s", code, scanImage(ctx, imageRef))
+}
+
+func renderHtmlTable(headers []string, rows [][]string) string {
+	headerCells := make([]string, 0, len(headers))
+	for _, cell := range headers {
+		headerCells = append(headerCells, fmt.Sprintf("<th>%s</th>", cell))
+	}
+	bodyRows := make([]string, 0, len(rows))
+	for _, row := range rows {
+		var rowHtml strings.Builder
+		rowHtml.WriteString("<tr>")
 		for _, cell := range row {
-			rowHtml += fmt.Sprintf("<td>%s</td>", cell)
+			fmt.Fprintf(&rowHtml, "<td>%s</td>", cell)
 		}
-		rows = append(rows, rowHtml)
+		rowHtml.WriteString("</tr>")
+		bodyRows = append(bodyRows, rowHtml.String())
 	}
-	return fmt.Sprintf(result, strings.Join(header, ""), strings.Join(rows, ""))
+	return fmt.Sprintf("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>", strings.Join(headerCells, ""), strings.Join(bodyRows, ""))
 }
 
 func scanImage(ctx context.Context, imageRef string) string {
 	report, err := image.Scan(ctx, imageRef, image.ScanAllOS)
 	if err != nil {
-		return md.Code(err.Error())
+		return fmt.Sprintf("<code>%s</code>", html.EscapeString(err.Error()))
 	}
 
 	counts := map[string]int{
@@ -132,13 +136,14 @@ func scanImage(ctx context.Context, imageRef string) string {
 	}
 	for _, vuln := range report.Vulnerabilities() {
 		if _, ok := counts[vuln.Severity]; ok {
-			counts[vuln.Severity] = counts[vuln.Severity] + 1
+			counts[vuln.Severity]++
 		}
 	}
 
-	parts := []string{}
-	for severity, count := range counts {
-		parts = append(parts, fmt.Sprintf("<code>%d</code> <b>%s</b>", count, severity))
+	severities := []string{"CRITICAL", "HIGH"}
+	parts := make([]string, 0, len(severities))
+	for _, severity := range severities {
+		parts = append(parts, fmt.Sprintf("<code>%d</code> <b>%s</b>", counts[severity], severity))
 	}
 	return strings.Join(parts, " ")
 }

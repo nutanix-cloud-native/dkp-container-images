@@ -8,31 +8,53 @@ import (
 	"os"
 	"os/exec"
 	"slices"
-
-	"github.com/aquasecurity/trivy/pkg/types"
 )
 
+type DetectedVulnerability struct {
+	VulnerabilityID  string `json:"VulnerabilityID"`
+	PkgName          string `json:"PkgName"`
+	InstalledVersion string `json:"InstalledVersion"`
+	Severity         string `json:"Severity"`
+}
+
+type scanResult struct {
+	Vulnerabilities []DetectedVulnerability `json:"Vulnerabilities"`
+}
+
 type Report struct {
-	types.Report
+	Results []scanResult `json:"Results"`
+	raw     []byte
+}
+
+func parseReport(data []byte) (*Report, error) {
+	report := &Report{raw: data}
+	if err := json.Unmarshal(data, report); err != nil {
+		return nil, err
+	}
+	return report, nil
 }
 
 func (r *Report) WriteTo(path string) error {
-	data, err := json.Marshal(r)
-	if err != nil {
-		return err
+	data := r.raw
+	if data == nil {
+		var err error
+		data, err = json.Marshal(r)
+		if err != nil {
+			return err
+		}
 	}
-	return os.WriteFile(path, data, 0o755)
+	return os.WriteFile(path, data, 0o600)
 }
 
-func (r *Report) Vulnerabilities() []types.DetectedVulnerability {
-	vulnerabilities := []types.DetectedVulnerability{}
+func (r *Report) Vulnerabilities() []DetectedVulnerability {
+	vulnerabilities := []DetectedVulnerability{}
 	for _, resultClass := range r.Results {
 		vulnerabilities = append(vulnerabilities, resultClass.Vulnerabilities...)
 	}
 	return vulnerabilities
 }
 
-func VulnerabilitiesIdsSorted(vulns []types.DetectedVulnerability) []string {
+func VulnerabilitiesIdsSorted(vulns []DetectedVulnerability) []string {
 	result := []string{}
 	for _, v := range vulns {
 		id := fmt.Sprintf("%s-%s-%s", v.VulnerabilityID, v.PkgName, v.InstalledVersion)
@@ -54,8 +76,8 @@ func (e *CmdErr) Error() string {
 }
 
 var (
-	ScanFixableOS = []string{"--vuln-type", "os", "--ignore-unfixed"}
-	ScanAllOS     = []string{"--vuln-type", "os"}
+	ScanFixableOS = []string{"--pkg-types", "os", "--scanners", "vuln", "--ignore-unfixed"}
+	ScanAllOS     = []string{"--pkg-types", "os", "--scanners", "vuln"}
 )
 
 // Scan runs a trivy scan of a image and returns back report.
@@ -67,19 +89,19 @@ func Scan(ctx context.Context, imageName string, scanType []string) (*Report, er
 	)
 	err := cmd.Run()
 	if err != nil {
+		out := stderr.Bytes()
+		if len(out) == 0 {
+			out = stdout.Bytes()
+		}
 		return nil, &CmdErr{
 			Err:    err,
 			Stdout: stdout.Bytes(),
 			Stderr: stderr.Bytes(),
+			Output: out,
 		}
 	}
 
-	report := &Report{}
-	if err := json.Unmarshal(stdout.Bytes(), report); err != nil {
-		return nil, err
-	}
-
-	return report, nil
+	return parseReport(stdout.Bytes())
 }
 
 func prepareCmd(ctx context.Context, name string, args ...string) (*exec.Cmd, *bytes.Buffer, *bytes.Buffer) {

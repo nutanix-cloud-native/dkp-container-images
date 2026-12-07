@@ -1,7 +1,7 @@
 {
   "packages": [
+    "copacetic@latest",
     "trivy@latest",
-    "path:./hack/flakes#copacetic",
     "go@latest",
     "docker@latest",
     "docker-buildx@latest",
