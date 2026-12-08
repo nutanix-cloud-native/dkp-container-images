@@ -23,7 +23,7 @@ func TestWriteJSONHandlesNilPatch(t *testing.T) {
 		{
 			Image: "nginx:1.29",
 			Patch: &image.ImagePatch{
-				Patched: "ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/library/nginx:1.29-d2iq.0",
+				Patched: "ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/library/nginx:1.29-ntnx.0",
 			},
 		},
 	}
@@ -32,14 +32,14 @@ func TestWriteJSONHandlesNilPatch(t *testing.T) {
 	err := WriteJSON(tasks, &buf)
 	require.NoError(t, err)
 	assert.Contains(t, buf.String(), `"error":"images with digest references are not supported"`)
-	assert.Contains(t, buf.String(), `"patched":"ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/library/nginx:1.29-d2iq.0"`)
+	assert.Contains(t, buf.String(), `"patched":"ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/library/nginx:1.29-ntnx.0"`)
 }
 
 func TestWriteMarkdownRendersValidTableAndErrors(t *testing.T) {
 	report := Report{
 		{
 			Image:   "docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine",
-			Patched: "ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine-d2iq.0",
+			Patched: "ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine-ntnx.0",
 		},
 		{
 			Image:  "broken/image:v1",
@@ -54,8 +54,8 @@ func TestWriteMarkdownRendersValidTableAndErrors(t *testing.T) {
 
 	out := buf.String()
 	assert.Contains(t, out, "## Patched images")
-	assert.Contains(t, out, "<tbody><tr><td><code>docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine</code></td><td><code>ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine-d2iq.0</code></td><td></td></tr>")
-	assert.Contains(t, out, "<tr><td><code>broken/image:v1</code></td><td></td><td><a href=\"#error-1\">View error</a></td></tr></tbody>")
+	assert.Contains(t, out, "<tbody><tr><td><code>docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine</code></td><td><code>ghcr.io/nutanix-cloud-native/dkp-container-images/docker.io/nginxinc/nginx-unprivileged:1.29.5-alpine-ntnx.0</code></td><td></td></tr>")
+	assert.Contains(t, out, "<tr><td><code>broken/image:v1</code></td><td></td><td><a href=\"#error-1\">View error</a></td></tr></tbody>")	
 	assert.Contains(t, out, "## Errors")
 	assert.Contains(t, out, "<pre>failed &lt;bad&gt;</pre>")
 }
