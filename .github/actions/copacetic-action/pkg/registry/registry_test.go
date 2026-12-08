@@ -17,9 +17,9 @@ func TestRegistry_OriginalImageRef(t *testing.T) {
 		{"mesosphere/kommander-cm:v2.0.0", ""},
 		{"ghcr.io/mesosphere/kommander-cm:v2.0.0", ""},
 		{"ghcr.io/d2iq-labs/kommander-cm:v2.0.0", ""},
-		{"ghcr.io/d2iq-labs/mesosphere/kommander-cm:v2.0.0-d2iq.2", "mesosphere/kommander-cm:v2.0.0"},
+		{"ghcr.io/d2iq-labs/mesosphere/kommander-cm:v2.0.0-ntnx.2", "mesosphere/kommander-cm:v2.0.0"},
 		{
-			"ghcr.io/d2iq-labs/registry.k8s.io/sig-storage/local-volume-provisioner:v2.5.0-d2iq.0",
+			"ghcr.io/d2iq-labs/registry.k8s.io/sig-storage/local-volume-provisioner:v2.5.0-ntnx.0",
 			"registry.k8s.io/sig-storage/local-volume-provisioner:v2.5.0",
 		},
 		{
@@ -27,7 +27,7 @@ func TestRegistry_OriginalImageRef(t *testing.T) {
 			"",
 		},
 		{
-			"ghcr.io/d2iq-labs/docker.io/alpine/alpine:v1-d2iq.0",
+			"ghcr.io/d2iq-labs/docker.io/alpine/alpine:v1-ntnx.0",
 			"docker.io/alpine/alpine:v1",
 		},
 	}
@@ -48,7 +48,7 @@ func TestRegistry_ListTags(t *testing.T) {
 
 func TestRegistry_ImageRef(t *testing.T) {
 	r := NewGHCR("d2iq-labs")
-	imageRef, err := r.ImageRef("docker.io/alpine/alpine", "v1-d2iq.0")
+	imageRef, err := r.ImageRef("docker.io/alpine/alpine", "v1-ntnx.0")
 	assert.NoError(t, err)
-	assert.Equal(t, "ghcr.io/d2iq-labs/docker.io/alpine/alpine:v1-d2iq.0", imageRef)
+	assert.Equal(t, "ghcr.io/d2iq-labs/docker.io/alpine/alpine:v1-ntnx.0", imageRef)
 }

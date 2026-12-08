@@ -14,20 +14,20 @@ func TestNextTag(t *testing.T) {
 		existingTags []string
 	}{
 		{
-			existingTags: []string{"v1.0.0-d2iq.3"},
-			nextTag:      "v1.0.0-d2iq.4",
+			existingTags: []string{"v1.0.0-ntnx.3"},
+			nextTag:      "v1.0.0-ntnx.4",
 		},
 		{
 			existingTags: []string{},
-			nextTag:      "v1.0.0-d2iq.0",
+			nextTag:      "v1.0.0-ntnx.0",
 		},
 		{
 			existingTags: []string{"foo", "bar"},
-			nextTag:      "v1.0.0-d2iq.0",
+			nextTag:      "v1.0.0-ntnx.0",
 		},
 		{
-			existingTags: []string{"v1.0.0-d2iq.20"},
-			nextTag:      "v1.0.0-d2iq.21",
+			existingTags: []string{"v1.0.0-ntnx.20"},
+			nextTag:      "v1.0.0-ntnx.21",
 		},
 	}
 
@@ -47,11 +47,11 @@ func TestParseBaseTag(t *testing.T) {
 		tag      string
 		expected string
 	}{
-		{"v1.0.0-d2iq.0", "v1.0.0"},
+		{"v1.0.0-ntnx.0", "v1.0.0"},
 		{"v1.0.0", ""},
 		{"v1", ""},
-		{"v1-d2iq.0", "v1"},
-		{"v1.0.0-d2iq.10-d2iq.5", "v1.0.0-d2iq.10"},
+		{"v1-ntnx.0", "v1"},
+		{"v1.0.0-ntnx.10-ntnx.5", "v1.0.0-ntnx.10"},
 	}
 
 	for _, tc := range testCases {

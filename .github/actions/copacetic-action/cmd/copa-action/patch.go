@@ -21,8 +21,8 @@ import (
 var (
 	ghcrOrg = "nutanix-cloud-native/dkp-container-images"
 
-	// <original>-d2iq.<version>
-	imageTagSuffix = "d2iq"
+	// <original>-ntnx.<version>
+	imageTagSuffix = "ntnx"
 	debug          = false
 	timeout        = 1 * time.Hour
 	skipUpload     = false
@@ -78,7 +78,7 @@ func NewPatchCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&skipUpload, "skip-upload", skipUpload, "skip uploading to remote registry")
 	cmd.Flags().DurationVar(&timeout, "timeout", timeout, "total timeout of run")
 	cmd.Flags().StringVar(&ghcrOrg, "ghcr-org", ghcrOrg, "name of ghcr.io org where patched images will get published")
-	cmd.Flags().StringVar(&imageTagSuffix, "patched-tag-suffix", imageTagSuffix, "name of patched images tag suffix, e.g v1.0.0 will become v1.0.0-d2iq.0")
+	cmd.Flags().StringVar(&imageTagSuffix, "patched-tag-suffix", imageTagSuffix, "name of patched images tag suffix, e.g v1.0.0 will become v1.0.0-ntnx.0")
 
 	return cmd
 }
