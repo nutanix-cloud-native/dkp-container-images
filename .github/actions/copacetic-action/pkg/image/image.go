@@ -18,14 +18,14 @@ import (
 //    - build new patched image
 //    - publish to patch registry
 //    - report: upgrade possible from original => patched
-// 2. original image with patched version in registry (ghcr.io/nutanix-cloud-native/foo/nginx:v1-d2iq.XXX)
+// 2. original image with patched version in registry (ghcr.io/nutanix-cloud-native/foo/nginx:v1-ntnx.XXX)
 //    - scan patched and check if there are packages for update
 //    - if no new fixed packages
 //       - report: upgrade possible from original to patched
 //    - else build new patched image and publish
 //       - report upgrade possible from original to new patched image
 // 3. latest patched image in registry
-// 4. patched image is used (v1-d2iq.(XXX-n)in registry has newever image (v1-d2iq.(XXX-n))
+// 4. patched image is used (v1-ntnx.(XXX-n)in registry has newever image (v1-ntnx.(XXX-n))
 
 // input imageRef
 //   - is original
