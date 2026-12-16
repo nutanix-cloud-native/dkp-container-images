@@ -39,3 +39,13 @@ docker build --build-arg ui_path=/dkp/opencost/frontend -t opencost-ui:test .
 ## Target Image
 
 `ghcr.io/nutanix-cloud-native/dkp-container-images/opencost/opencost-ui:<version>`
+
+## libexpat 2.11.0-r0
+
+`Dockerfile` starts from `ghcr.io/opencost/opencost-ui:1.119.2` and installs Alpine `libexpat` `2.11.0-r0` over the copy already in that image (`apk add --upgrade --force-overwrite libexpat=2.11.0-r0`).
+
+```shell
+make docker-build
+```
+
+Production builds use **Actions → Rebuild image** with directory `opencost/opencost-ui`. The published tag is `ghcr.io/nutanix-cloud-native/dkp-container-images/opencost/opencost-ui:1.119.2-ntnx.1`.
