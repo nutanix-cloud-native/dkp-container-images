@@ -52,6 +52,8 @@ jobs:
         shell: bash
         id: build-args
         working-directory: ./${{ inputs.directory }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           BUILD_ARGS=$(make build-args ${{ inputs.build-args }})
           {
